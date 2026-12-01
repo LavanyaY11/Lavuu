@@ -5,64 +5,71 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ──────────────────────────────────────────
-   1. COLOUR TOKENS (override base values)
+   COLOUR TOKENS — Navy Blue palette
+   #080d1a  main base
+   #193b70  gradient accent
+   #101827  secondary shade
    ────────────────────────────────────────── */
 :root {
-  --bg-deep:       #02030d;   /* absolute base */
-  --bg-navy:       #060818;   /* section dark  */
-  --bg-mid:        #080b1a;   /* section light */
-  --orb-purple:    rgba(109, 40, 217, 0.72);
-  --orb-violet:    rgba(139, 92, 246, 0.55);
-  --orb-blue:      rgba(37, 99, 235,  0.5);
+  --bg-deep:       #080d1a;   /* main background  */
+  --bg-navy:       #0b1220;   /* dark sections    */
+  --bg-mid:        #101827;   /* light sections   */
+  --bg-gradient:   #193b70;   /* gradient accent  */
+
+  /* Blue-dominant accent palette */
+  --orb-purple:    rgba(25,  59, 112, 0.75);
+  --orb-violet:    rgba(37,  99, 235, 0.55);
+  --orb-blue:      rgba(29,  78, 216, 0.60);
   --orb-cyan:      rgba(6,  182, 212, 0.45);
-  --orb-indigo:    rgba(79,  70, 229, 0.5);
-  --orb-pink:      rgba(219, 39, 119, 0.35);
-  /* keep accent visible */
-  --accent:        #a78bfa;
-  --accent-light:  #c4b5fd;
+  --orb-indigo:    rgba(55,  65, 191, 0.55);
+  --orb-pink:      rgba(29,  78, 216, 0.30);
+
+  /* Keep accent visible — shift to blue */
+  --accent:        #60a5fa;   /* blue-400  */
+  --accent-light:  #93c5fd;   /* blue-300  */
   --cyan:          #22d3ee;
   --text:          #f1f5f9;
   --text-muted:    #94a3b8;
 }
 
 /* ──────────────────────────────────────────
-   2. BODY — deep base + subtle mesh
+   2. BODY — navy base + blue mesh
    ────────────────────────────────────────── */
 body {
   background-color: var(--bg-deep) !important;
   background-image:
-    /* large diagonal shimmer */
+    /* diagonal blue shimmer */
     linear-gradient(
       135deg,
-      rgba(109, 40, 217, 0.08) 0%,
-      transparent            30%,
-      rgba(37,  99, 235, 0.05) 60%,
-      transparent            100%
+      rgba(25,  59, 112, 0.14) 0%,
+      transparent               30%,
+      rgba(29,  78, 216, 0.08)  60%,
+      transparent               100%
     ),
-    /* top-centre glow (the React radial-gradient component) */
+    /* top-centre navy bloom */
     radial-gradient(
       ellipse 140% 100% at 50% -30%,
-      rgba(109, 40, 217, 0.26) 0%,
-      rgba(79,  70, 229, 0.12) 35%,
+      rgba(25,  59, 112, 0.35) 0%,
+      rgba(37,  99, 235, 0.15) 35%,
       transparent              65%
     ),
-    /* bottom-right glow */
+    /* bottom-right blue glow */
     radial-gradient(
       ellipse 70% 55% at 92% 105%,
-      rgba(6, 182, 212, 0.14) 0%,
-      transparent             60%
+      rgba(29,  78, 216, 0.18) 0%,
+      transparent              60%
     ),
     /* left-side depth */
     radial-gradient(
       ellipse 50% 60% at -5% 55%,
-      rgba(109, 40, 217, 0.1) 0%,
-      transparent             55%
+      rgba(25,  59, 112, 0.12) 0%,
+      transparent              55%
     ) !important;
 }
 
 /* ──────────────────────────────────────────
    3. FIXED AMBIENT LAYER  (body::before)
-      Slow breathing bloom — always visible
+      Slow breathing navy/blue bloom
    ────────────────────────────────────────── */
 body::before {
   content: '';
@@ -73,18 +80,18 @@ body::before {
   background:
     radial-gradient(
       ellipse 130% 110% at 50% -40%,
-      rgba(109, 40, 217, 0.22) 0%,
-      rgba(79,  70, 229, 0.1)  35%,
+      rgba(25,  59, 112, 0.30) 0%,
+      rgba(37,  99, 235, 0.14) 35%,
       transparent              65%
     ),
     radial-gradient(
       ellipse 80% 60% at 88% 100%,
-      rgba(6,  182, 212, 0.12) 0%,
+      rgba(29,  78, 216, 0.14) 0%,
       transparent              55%
     ),
     radial-gradient(
       ellipse 60% 55% at 5%  80%,
-      rgba(109, 40, 217, 0.09) 0%,
+      rgba(25,  59, 112, 0.10) 0%,
       transparent              55%
     );
   animation: ambientBreathe 20s ease-in-out infinite alternate;
@@ -127,18 +134,18 @@ body::after {
   background:
     radial-gradient(
       ellipse 110% 90% at 50% -20%,
-      rgba(109, 40, 217, 0.28) 0%,
-      rgba(79,  70, 229, 0.14) 40%,
+      rgba(25,  59, 112, 0.42) 0%,
+      rgba(37,  99, 235, 0.20) 40%,
       transparent              68%
     ),
     radial-gradient(
       ellipse 65% 50% at 95% 85%,
-      rgba(6,  182, 212, 0.16) 0%,
+      rgba(29,  78, 216, 0.20) 0%,
       transparent              55%
     ),
     radial-gradient(
       ellipse 50% 40% at 5%   85%,
-      rgba(219, 39, 119, 0.1)  0%,
+      rgba(25,  59, 112, 0.14) 0%,
       transparent              55%
     ),
     var(--bg-deep) !important;
@@ -150,45 +157,45 @@ body::after {
 .orb1 {
   width: 650px; height: 650px;
   background: radial-gradient(circle at 38% 38%,
-    rgba(109, 40, 217, 0.65) 0%,
-    rgba(79, 70, 229,  0.3)  40%,
+    rgba(25,  59, 112, 0.75) 0%,
+    rgba(37,  99, 235, 0.35) 40%,
     transparent              70%);
   top: -200px; left: -180px;
   filter: blur(100px);
-  opacity: 0.5;
+  opacity: 0.55;
   animation: orb1Move 16s ease-in-out infinite;
 }
 .orb2 {
   width: 550px; height: 550px;
   background: radial-gradient(circle at 60% 60%,
-    rgba(6, 182, 212,  0.6)  0%,
-    rgba(37, 99, 235,  0.3)  40%,
+    rgba(29,  78, 216, 0.60) 0%,
+    rgba(6,  182, 212, 0.25) 40%,
     transparent              70%);
   bottom: -180px; right: -120px;
   filter: blur(90px);
-  opacity: 0.42;
+  opacity: 0.48;
   animation: orb2Move 20s ease-in-out infinite;
 }
 .orb3 {
   width: 400px; height: 400px;
   background: radial-gradient(circle at 50% 50%,
-    rgba(219, 39, 119, 0.5)  0%,
-    rgba(139, 92, 246, 0.25) 45%,
+    rgba(55,  65, 191, 0.50) 0%,
+    rgba(37,  99, 235, 0.22) 45%,
     transparent              70%);
   top: 42%; left: 46%;
   transform: translate(-50%, -50%);
   filter: blur(80px);
-  opacity: 0.22;
+  opacity: 0.26;
   animation: orb3Pulse 11s ease-in-out infinite;
 }
 .orb4 {
   width: 320px; height: 320px;
   background: radial-gradient(circle,
-    rgba(79, 70, 229, 0.55)  0%,
+    rgba(25,  59, 112, 0.60) 0%,
     transparent              70%);
   top: 8%; right: 18%;
   filter: blur(75px);
-  opacity: 0.28;
+  opacity: 0.32;
   animation: orb4Drift 24s ease-in-out infinite;
 }
 
@@ -203,8 +210,8 @@ body::after {
   66%     { transform: translate(30px,-25px)  scale(0.93); }
 }
 @keyframes orb3Pulse {
-  0%,100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.22; }
-  50%     { transform: translate(-50%,-50%) scale(1.18); opacity: 0.32; }
+  0%,100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.26; }
+  50%     { transform: translate(-50%,-50%) scale(1.18); opacity: 0.38; }
 }
 @keyframes orb4Drift {
   0%,100% { transform: translate(0, 0)       scale(1);    }
@@ -233,25 +240,25 @@ body::after {
 #about {
   background:
     radial-gradient(ellipse 80% 60% at 50% -8%,
-      rgba(109, 40, 217, 0.12) 0%, transparent 65%),
+      rgba(25, 59, 112, 0.18) 0%, transparent 65%),
     radial-gradient(ellipse 50% 40% at 95% 60%,
-      rgba(6, 182, 212, 0.08) 0%, transparent 55%),
+      rgba(37, 99, 235, 0.10) 0%, transparent 55%),
     var(--bg-mid) !important;
 }
 #projects {
   background:
     radial-gradient(ellipse 90% 60% at 50% -5%,
-      rgba(79, 70, 229, 0.13) 0%, transparent 65%),
+      rgba(29, 78, 216, 0.16) 0%, transparent 65%),
     radial-gradient(ellipse 55% 45% at 2%  70%,
-      rgba(109, 40, 217, 0.09) 0%, transparent 55%),
+      rgba(25, 59, 112, 0.11) 0%, transparent 55%),
     var(--bg-mid) !important;
 }
 #certifications {
   background:
     radial-gradient(ellipse 85% 55% at 50% -5%,
-      rgba(6, 182, 212, 0.11) 0%, transparent 60%),
+      rgba(37, 99, 235, 0.14) 0%, transparent 60%),
     radial-gradient(ellipse 50% 40% at 98% 55%,
-      rgba(109, 40, 217, 0.08) 0%, transparent 55%),
+      rgba(25, 59, 112, 0.10) 0%, transparent 55%),
     var(--bg-mid) !important;
 }
 
@@ -259,25 +266,25 @@ body::after {
 #skills {
   background:
     radial-gradient(ellipse 85% 60% at 50% 115%,
-      rgba(6,  182, 212, 0.11) 0%, transparent 60%),
+      rgba(37,  99, 235, 0.13) 0%, transparent 60%),
     radial-gradient(ellipse 55% 45% at 0%  40%,
-      rgba(109, 40, 217, 0.1)  0%, transparent 55%),
+      rgba(25,  59, 112, 0.11) 0%, transparent 55%),
     var(--bg-navy) !important;
 }
 #education {
   background:
     radial-gradient(ellipse 80% 55% at 50% 115%,
-      rgba(37,  99, 235, 0.11) 0%, transparent 60%),
+      rgba(29,  78, 216, 0.13) 0%, transparent 60%),
     radial-gradient(ellipse 50% 40% at 100% 45%,
-      rgba(79, 70, 229, 0.09) 0%, transparent 55%),
+      rgba(37,  99, 235, 0.10) 0%, transparent 55%),
     var(--bg-navy) !important;
 }
 #contact {
   background:
     radial-gradient(ellipse 85% 60% at 50% 110%,
-      rgba(109, 40, 217, 0.14) 0%, transparent 62%),
+      rgba(25,  59, 112, 0.18) 0%, transparent 62%),
     radial-gradient(ellipse 55% 40% at 0%  50%,
-      rgba(6,  182, 212, 0.09) 0%, transparent 55%),
+      rgba(37,  99, 235, 0.11) 0%, transparent 55%),
     var(--bg-navy) !important;
 }
 
@@ -294,8 +301,8 @@ section::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(139, 92, 246, 0.25) 25%,
-    rgba(6,   182, 212, 0.25) 75%,
+    rgba(37,  99, 235, 0.22) 25%,
+    rgba(96, 165, 250, 0.22) 75%,
     transparent 100%
   );
   pointer-events: none;
@@ -308,16 +315,16 @@ section::before {
    8. NAVBAR — deeper glass with gradient border
    ────────────────────────────────────────── */
 #navbar {
-  background: rgba(2, 3, 13, 0.6) !important;
+  background: rgba(8, 13, 26, 0.65) !important;
   backdrop-filter: blur(26px) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.6) !important;
   border-bottom: 1px solid rgba(255,255,255,0.045) !important;
 }
 #navbar.scrolled {
-  background: rgba(2, 3, 13, 0.92) !important;
+  background: rgba(8, 13, 26, 0.95) !important;
   box-shadow:
     0 4px 40px rgba(0, 0, 0, 0.7),
-    0 1px 0   rgba(109, 40, 217, 0.18) !important;
+    0 1px 0   rgba(25, 59, 112, 0.35) !important;
 }
 /* Animated gradient underline on scroll */
 #navbar::after {
@@ -328,8 +335,8 @@ section::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 92, 246, 0.6),
-    rgba(6,  182, 212, 0.6),
+    rgba(37,  99, 235, 0.7),
+    rgba(96, 165, 250, 0.7),
     transparent
   );
   opacity: 0;
@@ -348,8 +355,8 @@ section::before {
 .about-info-card,
 .contact-card,
 .contact-form {
-  background:    rgba(255, 255, 255, 0.034) !important;
-  border:        1px solid rgba(255, 255, 255, 0.075) !important;
+  background:    rgba(16, 24, 39, 0.60) !important;
+  border:        1px solid rgba(37, 99, 235, 0.14) !important;
   backdrop-filter:         blur(22px) saturate(1.5) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
 }
@@ -358,10 +365,10 @@ section::before {
 .skill-card:hover,
 .project-card:hover,
 .cert-card:hover {
-  border-color: rgba(139, 92, 246, 0.3) !important;
+  border-color: rgba(37, 99, 235, 0.40) !important;
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.55),
-    0 0 50px rgba(109, 40, 217, 0.15),
+    0 0 50px rgba(25, 59, 112, 0.25),
     inset 0 1px 0 rgba(255,255,255,0.08) !important;
 }
 
@@ -374,8 +381,8 @@ section::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 92, 246, 0.5),
-    rgba(6,  182, 212, 0.5),
+    rgba(37,  99, 235, 0.6),
+    rgba(96, 165, 250, 0.6),
     transparent
   );
   opacity: 0;
@@ -394,7 +401,7 @@ section::before {
   inset: 0;
   background: radial-gradient(
     circle at 50% 0%,
-    rgba(139, 92, 246, 0.1) 0%,
+    rgba(37, 99, 235, 0.12) 0%,
     transparent 70%
   );
   opacity: 0;
@@ -415,7 +422,7 @@ section::before {
   width: 220px; height: 220px;
   background: radial-gradient(
     circle,
-    rgba(109, 40, 217, 0.14) 0%,
+    rgba(25, 59, 112, 0.18) 0%,
     transparent 70%
   );
   pointer-events: none;
@@ -428,9 +435,9 @@ section::before {
 .footer {
   background:
     radial-gradient(ellipse 75% 65% at 50% 120%,
-      rgba(79, 70, 229, 0.12) 0%, transparent 60%),
-    #020309 !important;
-  border-top: 1px solid rgba(255,255,255,0.05) !important;
+      rgba(25, 59, 112, 0.18) 0%, transparent 60%),
+    #060a14 !important;
+  border-top: 1px solid rgba(37, 99, 235, 0.12) !important;
 }
 .footer::before {
   content: '';
@@ -440,19 +447,19 @@ section::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 92, 246, 0.3),
-    rgba(6,  182, 212, 0.3),
+    rgba(37,  99, 235, 0.35),
+    rgba(96, 165, 250, 0.35),
     transparent
   );
 }
 
 /* ──────────────────────────────────────────
-   11. SCROLLBAR — gradient thumb
+   11. SCROLLBAR — blue gradient thumb
    ────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #7c3aed, #06b6d4);
+  background: linear-gradient(to bottom, #1d4ed8, #60a5fa);
   border-radius: 3px;
 }
 
@@ -460,47 +467,47 @@ section::before {
    12. SELECTION colour
    ────────────────────────────────────────── */
 ::selection {
-  background: rgba(109, 40, 217, 0.4);
+  background: rgba(37, 99, 235, 0.45);
   color: #fff;
 }
 
 /* ──────────────────────────────────────────
-   13. BRAND DOT — enhanced glow pulse
+   13. BRAND DOT — blue glow pulse
    ────────────────────────────────────────── */
 .brand-dot {
-  background: linear-gradient(135deg, #7c3aed, #22d3ee) !important;
-  box-shadow: 0 0 10px #7c3aed, 0 0 22px rgba(6,182,212,0.4) !important;
+  background: linear-gradient(135deg, #1d4ed8, #60a5fa) !important;
+  box-shadow: 0 0 10px #1d4ed8, 0 0 22px rgba(96,165,250,0.5) !important;
   animation: brandGlow 3s ease-in-out infinite !important;
 }
 @keyframes brandGlow {
-  0%,100% { box-shadow: 0 0 10px #7c3aed, 0 0 20px rgba(6,182,212,0.3); }
-  50%     { box-shadow: 0 0 18px #a78bfa, 0 0 36px rgba(6,182,212,0.6); }
+  0%,100% { box-shadow: 0 0 10px #1d4ed8, 0 0 20px rgba(96,165,250,0.4); }
+  50%     { box-shadow: 0 0 18px #3b82f6, 0 0 36px rgba(96,165,250,0.7); }
 }
 
 /* ──────────────────────────────────────────
    14. PHOTO container glow — square frame
    ────────────────────────────────────────── */
 .photo-container {
-  border-radius: 16px !important;        /* square with slightly softened corners */
+  border-radius: 16px !important;
   box-shadow:
-    0 0 0 1px rgba(139, 92, 246, 0.35),
-    0 0 20px  rgba(109, 40, 217, 0.55),
-    0 0 45px  rgba(109, 40, 217, 0.30),
-    0 0 80px  rgba(6,  182, 212, 0.20),
-    inset 0 0 20px rgba(109, 40, 217, 0.08) !important;
-  border-color: transparent !important;  /* border drawn by ::before gradient */
+    0 0 0 1px rgba(37,  99, 235, 0.45),
+    0 0 20px  rgba(25,  59, 112, 0.65),
+    0 0 45px  rgba(29,  78, 216, 0.35),
+    0 0 80px  rgba(96, 165, 250, 0.20),
+    inset 0 0 20px rgba(25, 59, 112, 0.10) !important;
+  border-color: transparent !important;
 }
 
 /* ──────────────────────────────────────────
    15. TIMELINE glow line
    ────────────────────────────────────────── */
 .timeline::before {
-  box-shadow: 0 0 10px rgba(109, 40, 217, 0.4) !important;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45) !important;
 }
 .timeline-dot {
   box-shadow:
-    0 0 0 4px rgba(109, 40, 217, 0.18),
-    0 0 20px rgba(139, 92, 246, 0.7) !important;
+    0 0 0 4px rgba(25,  59, 112, 0.22),
+    0 0 20px rgba(37,  99, 235, 0.75) !important;
 }
 
 /* ──────────────────────────────────────────
@@ -508,20 +515,20 @@ section::before {
    ────────────────────────────────────────── */
 .back-to-top {
   box-shadow:
-    0 4px 24px rgba(109, 40, 217, 0.6),
-    0 0 0 1px rgba(139, 92, 246, 0.25) !important;
+    0 4px 24px rgba(29,  78, 216, 0.65),
+    0 0 0 1px rgba(37,  99, 235, 0.30) !important;
 }
 .back-to-top:hover {
   box-shadow:
-    0 8px 36px rgba(109, 40, 217, 0.8),
-    0 0 40px rgba(6, 182, 212, 0.3) !important;
+    0 8px 36px rgba(29,  78, 216, 0.85),
+    0 0 40px rgba(96, 165, 250, 0.35) !important;
 }
 
 /* ──────────────────────────────────────────
    17. SECTION-HEADER title-line glow
    ────────────────────────────────────────── */
 .title-line {
-  box-shadow: 0 0 14px rgba(109, 40, 217, 0.6) !important;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.65) !important;
 }
 
 /* ──────────────────────────────────────────
