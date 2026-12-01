@@ -478,14 +478,17 @@ section::before {
 }
 
 /* ──────────────────────────────────────────
-   14. PHOTO container glow
+   14. PHOTO container glow — square frame
    ────────────────────────────────────────── */
 .photo-container {
+  border-radius: 16px !important;        /* square with slightly softened corners */
   box-shadow:
-    0 0 0 5px rgba(109, 40, 217, 0.1),
-    0 0 55px rgba(109, 40, 217, 0.4),
-    0 0 100px rgba(6,  182, 212, 0.18) !important;
-  border-color: rgba(139, 92, 246, 0.45) !important;
+    0 0 0 1px rgba(139, 92, 246, 0.35),
+    0 0 20px  rgba(109, 40, 217, 0.55),
+    0 0 45px  rgba(109, 40, 217, 0.30),
+    0 0 80px  rgba(6,  182, 212, 0.20),
+    inset 0 0 20px rgba(109, 40, 217, 0.08) !important;
+  border-color: transparent !important;  /* border drawn by ::before gradient */
 }
 
 /* ──────────────────────────────────────────

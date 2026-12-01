@@ -522,53 +522,109 @@ section,
   transform: translateY(-2px);
 }
 
-/* ── Hero photo ── */
+/* ── Hero photo — SQUARE frame ── */
 .photo-wrapper {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 360px;
-  height: 360px;
+  /* square wrapper — same width × height */
+  width: 300px;
+  height: 300px;
   margin: 0 auto;
 }
-.photo-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  animation: spinRing linear infinite;
-}
-.ring1 {
-  width: 320px; height: 320px;
-  border-top-color: var(--purple);
-  border-right-color: transparent;
-  border-bottom-color: var(--cyan);
-  border-left-color: transparent;
-  animation-duration: 8s;
-  box-shadow: 0 0 20px rgba(124,58,237,0.2);
-}
-.ring2 {
-  width: 350px; height: 350px;
-  border-top-color: transparent;
-  border-right-color: var(--pink);
-  border-bottom-color: transparent;
-  border-left-color: var(--blue);
-  animation-duration: 14s;
-  animation-direction: reverse;
-}
-@keyframes spinRing { to { transform: rotate(360deg); } }
+
+/* Remove the old circular spinning rings */
+.photo-ring { display: none; }
+
+/* Square container */
 .photo-container {
-  width: 240px; height: 240px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  /* ── square: sharp corners ── */
+  border-radius: 16px;
   overflow: hidden;
-  border: 3px solid rgba(168,85,247,0.4);
-  box-shadow:
-    0 0 0 6px rgba(168,85,247,0.07),
-    0 0 60px rgba(168,85,247,0.35),
-    0 0 100px rgba(6,182,212,0.15);
+  position: relative;
   z-index: 1;
+  /* Glassmorphism border */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  /* Layered neon glow */
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.35),
+    0 0 20px  rgba(109, 40, 217, 0.55),
+    0 0 45px  rgba(109, 40, 217, 0.30),
+    0 0 80px  rgba(6,  182, 212, 0.20),
+    inset 0 0 20px rgba(109, 40, 217, 0.08);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
 }
-.photo-container img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+/* Gradient border via pseudo-element (supports border-radius) */
+.photo-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;          /* 2 px inside the outer radius */
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(109, 40, 217, 0.9),
+    rgba(6,  182, 212, 0.9),
+    rgba(139, 92, 246, 0.9),
+    rgba(37,  99, 235, 0.9)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  animation: borderRotate 4s linear infinite;
+  background-size: 200% 200%;
+}
+@keyframes borderRotate {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* Corner accent glows — top-left & bottom-right */
+.photo-container::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow:
+    -4px -4px 14px rgba(109, 40, 217, 0.6),   /* top-left purple */
+     4px  4px 14px rgba(6,  182, 212, 0.5);    /* bottom-right cyan */
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Hover: lift + intensify glow */
+.photo-wrapper:hover .photo-container {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.6),
+    0 0 25px  rgba(109, 40, 217, 0.80),
+    0 0 55px  rgba(109, 40, 217, 0.45),
+    0 0 100px rgba(6,  182, 212, 0.35),
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 25px rgba(109, 40, 217, 0.15);
+}
+
+.photo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
 .photo-placeholder {
   width: 100%; height: 100%;
   background: linear-gradient(135deg, #1a0a3e, #0a1628);
@@ -1403,10 +1459,10 @@ section,
   }
   .nav-links.open    { display: flex; }
   .hamburger         { display: flex; }
-  .photo-wrapper     { width: 280px; height: 280px; }
-  .ring1             { width: 240px; height: 240px; }
-  .ring2             { width: 270px; height: 270px; }
-  .photo-container   { width: 190px; height: 190px; }
+  .photo-wrapper     { width: 240px; height: 240px; }
+  .ring1             { display: none; }
+  .ring2             { display: none; }
+  .photo-container   { width: 100%; height: 100%; border-radius: 12px; }
   .hero-buttons      { flex-direction: column; align-items: flex-start; }
   .timeline          { padding-left: 30px; }
   .timeline::before  { left: 6px; }
