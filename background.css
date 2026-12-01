@@ -1,0 +1,570 @@
+/* ═══════════════════════════════════════════════════════════════════
+   LAVANYA Y – PORTFOLIO  |  background.css
+   Premium background redesign — BACKGROUND ONLY.
+   Layout, content, navigation and components are unchanged.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────
+   1. COLOUR TOKENS (override base values)
+   ────────────────────────────────────────── */
+:root {
+  --bg-deep:       #02030d;   /* absolute base */
+  --bg-navy:       #060818;   /* section dark  */
+  --bg-mid:        #080b1a;   /* section light */
+  --orb-purple:    rgba(109, 40, 217, 0.72);
+  --orb-violet:    rgba(139, 92, 246, 0.55);
+  --orb-blue:      rgba(37, 99, 235,  0.5);
+  --orb-cyan:      rgba(6,  182, 212, 0.45);
+  --orb-indigo:    rgba(79,  70, 229, 0.5);
+  --orb-pink:      rgba(219, 39, 119, 0.35);
+  /* keep accent visible */
+  --accent:        #a78bfa;
+  --accent-light:  #c4b5fd;
+  --cyan:          #22d3ee;
+  --text:          #f1f5f9;
+  --text-muted:    #94a3b8;
+}
+
+/* ──────────────────────────────────────────
+   2. BODY — deep base + subtle mesh
+   ────────────────────────────────────────── */
+body {
+  background-color: var(--bg-deep) !important;
+  background-image:
+    /* large diagonal shimmer */
+    linear-gradient(
+      135deg,
+      rgba(109, 40, 217, 0.08) 0%,
+      transparent            30%,
+      rgba(37,  99, 235, 0.05) 60%,
+      transparent            100%
+    ),
+    /* top-centre glow (the React radial-gradient component) */
+    radial-gradient(
+      ellipse 140% 100% at 50% -30%,
+      rgba(109, 40, 217, 0.26) 0%,
+      rgba(79,  70, 229, 0.12) 35%,
+      transparent              65%
+    ),
+    /* bottom-right glow */
+    radial-gradient(
+      ellipse 70% 55% at 92% 105%,
+      rgba(6, 182, 212, 0.14) 0%,
+      transparent             60%
+    ),
+    /* left-side depth */
+    radial-gradient(
+      ellipse 50% 60% at -5% 55%,
+      rgba(109, 40, 217, 0.1) 0%,
+      transparent             55%
+    ) !important;
+}
+
+/* ──────────────────────────────────────────
+   3. FIXED AMBIENT LAYER  (body::before)
+      Slow breathing bloom — always visible
+   ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 130% 110% at 50% -40%,
+      rgba(109, 40, 217, 0.22) 0%,
+      rgba(79,  70, 229, 0.1)  35%,
+      transparent              65%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 88% 100%,
+      rgba(6,  182, 212, 0.12) 0%,
+      transparent              55%
+    ),
+    radial-gradient(
+      ellipse 60% 55% at 5%  80%,
+      rgba(109, 40, 217, 0.09) 0%,
+      transparent              55%
+    );
+  animation: ambientBreathe 20s ease-in-out infinite alternate;
+}
+@keyframes ambientBreathe {
+  0%   { opacity: 1;    transform: scale(1)     translateY(0px); }
+  40%  { opacity: 0.82; transform: scale(1.05)  translateY(-18px); }
+  100% { opacity: 1;    transform: scale(0.98)  translateY(8px); }
+}
+
+/* ──────────────────────────────────────────
+   4. FIXED DOT-GRID  (body::after)
+      Subtle radial dot pattern, faded at edges
+   ────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 38px 38px;
+  /* fade to nothing at the viewport edges */
+  -webkit-mask-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 85%);
+  mask-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 85%);
+  animation: gridDrift 30s linear infinite;
+}
+@keyframes gridDrift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 38px 38px; }
+}
+
+/* ──────────────────────────────────────────
+   5. HERO SECTION — richest background
+   ────────────────────────────────────────── */
+.hero {
+  background:
+    radial-gradient(
+      ellipse 110% 90% at 50% -20%,
+      rgba(109, 40, 217, 0.28) 0%,
+      rgba(79,  70, 229, 0.14) 40%,
+      transparent              68%
+    ),
+    radial-gradient(
+      ellipse 65% 50% at 95% 85%,
+      rgba(6,  182, 212, 0.16) 0%,
+      transparent              55%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 5%   85%,
+      rgba(219, 39, 119, 0.1)  0%,
+      transparent              55%
+    ),
+    var(--bg-deep) !important;
+}
+
+/* ── Hero animated orbs ── */
+.orb { mix-blend-mode: screen; }
+
+.orb1 {
+  width: 650px; height: 650px;
+  background: radial-gradient(circle at 38% 38%,
+    rgba(109, 40, 217, 0.65) 0%,
+    rgba(79, 70, 229,  0.3)  40%,
+    transparent              70%);
+  top: -200px; left: -180px;
+  filter: blur(100px);
+  opacity: 0.5;
+  animation: orb1Move 16s ease-in-out infinite;
+}
+.orb2 {
+  width: 550px; height: 550px;
+  background: radial-gradient(circle at 60% 60%,
+    rgba(6, 182, 212,  0.6)  0%,
+    rgba(37, 99, 235,  0.3)  40%,
+    transparent              70%);
+  bottom: -180px; right: -120px;
+  filter: blur(90px);
+  opacity: 0.42;
+  animation: orb2Move 20s ease-in-out infinite;
+}
+.orb3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(219, 39, 119, 0.5)  0%,
+    rgba(139, 92, 246, 0.25) 45%,
+    transparent              70%);
+  top: 42%; left: 46%;
+  transform: translate(-50%, -50%);
+  filter: blur(80px);
+  opacity: 0.22;
+  animation: orb3Pulse 11s ease-in-out infinite;
+}
+.orb4 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle,
+    rgba(79, 70, 229, 0.55)  0%,
+    transparent              70%);
+  top: 8%; right: 18%;
+  filter: blur(75px);
+  opacity: 0.28;
+  animation: orb4Drift 24s ease-in-out infinite;
+}
+
+@keyframes orb1Move {
+  0%,100% { transform: translate(0, 0)       scale(1);    }
+  33%     { transform: translate(50px,-40px)  scale(1.07); }
+  66%     { transform: translate(-25px,30px)  scale(0.95); }
+}
+@keyframes orb2Move {
+  0%,100% { transform: translate(0, 0)        scale(1);    }
+  33%     { transform: translate(-40px,50px)  scale(1.09); }
+  66%     { transform: translate(30px,-25px)  scale(0.93); }
+}
+@keyframes orb3Pulse {
+  0%,100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.22; }
+  50%     { transform: translate(-50%,-50%) scale(1.18); opacity: 0.32; }
+}
+@keyframes orb4Drift {
+  0%,100% { transform: translate(0, 0)       scale(1);    }
+  25%     { transform: translate(-30px,20px)  scale(1.05); }
+  75%     { transform: translate(20px,-30px)  scale(0.96); }
+}
+
+/* ── Hero grid overlay — finer ── */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image:
+    radial-gradient(ellipse 88% 88% at 50% 50%, black 15%, transparent 80%);
+  mask-image:
+    radial-gradient(ellipse 88% 88% at 50% 50%, black 15%, transparent 80%);
+}
+
+/* ──────────────────────────────────────────
+   6. SECTION BACKGROUNDS
+      Each section has its own directional bloom
+   ────────────────────────────────────────── */
+
+/* Light sections */
+#about {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -8%,
+      rgba(109, 40, 217, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 95% 60%,
+      rgba(6, 182, 212, 0.08) 0%, transparent 55%),
+    var(--bg-mid) !important;
+}
+#projects {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -5%,
+      rgba(79, 70, 229, 0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 2%  70%,
+      rgba(109, 40, 217, 0.09) 0%, transparent 55%),
+    var(--bg-mid) !important;
+}
+#certifications {
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -5%,
+      rgba(6, 182, 212, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 98% 55%,
+      rgba(109, 40, 217, 0.08) 0%, transparent 55%),
+    var(--bg-mid) !important;
+}
+
+/* Dark sections */
+#skills {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 115%,
+      rgba(6,  182, 212, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 0%  40%,
+      rgba(109, 40, 217, 0.1)  0%, transparent 55%),
+    var(--bg-navy) !important;
+}
+#education {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 115%,
+      rgba(37,  99, 235, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 100% 45%,
+      rgba(79, 70, 229, 0.09) 0%, transparent 55%),
+    var(--bg-navy) !important;
+}
+#contact {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 110%,
+      rgba(109, 40, 217, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 40% at 0%  50%,
+      rgba(6,  182, 212, 0.09) 0%, transparent 55%),
+    var(--bg-navy) !important;
+}
+
+/* ──────────────────────────────────────────
+   7. SECTION DIVIDER LINES
+      A thin gradient line between every section
+   ────────────────────────────────────────── */
+section::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.25) 25%,
+    rgba(6,   182, 212, 0.25) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+/* Hero already has its own treatment — no duplicate line */
+.hero::before { display: none; }
+
+/* ──────────────────────────────────────────
+   8. NAVBAR — deeper glass with gradient border
+   ────────────────────────────────────────── */
+#navbar {
+  background: rgba(2, 3, 13, 0.6) !important;
+  backdrop-filter: blur(26px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.6) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.045) !important;
+}
+#navbar.scrolled {
+  background: rgba(2, 3, 13, 0.92) !important;
+  box-shadow:
+    0 4px 40px rgba(0, 0, 0, 0.7),
+    0 1px 0   rgba(109, 40, 217, 0.18) !important;
+}
+/* Animated gradient underline on scroll */
+#navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.6),
+    rgba(6,  182, 212, 0.6),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#navbar.scrolled::after { opacity: 1; }
+
+/* ──────────────────────────────────────────
+   9. GLASSMORPHISM — enhanced on all cards
+   ────────────────────────────────────────── */
+.glass,
+.skill-card,
+.project-card,
+.cert-card,
+.timeline-card,
+.about-info-card,
+.contact-card,
+.contact-form {
+  background:    rgba(255, 255, 255, 0.034) !important;
+  border:        1px solid rgba(255, 255, 255, 0.075) !important;
+  backdrop-filter:         blur(22px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
+}
+
+/* Hover glow on cards */
+.skill-card:hover,
+.project-card:hover,
+.cert-card:hover {
+  border-color: rgba(139, 92, 246, 0.3) !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(109, 40, 217, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+/* Top shimmer on project cards */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.5),
+    rgba(6,  182, 212, 0.5),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.project-card:hover::after { opacity: 1; }
+
+/* Inner radial glow sheen on skill cards */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+}
+.skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(139, 92, 246, 0.1) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.skill-card:hover::before { opacity: 1; }
+
+/* Contact form corner accent */
+.contact-form {
+  position: relative;
+  overflow: hidden;
+}
+.contact-form::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 220px; height: 220px;
+  background: radial-gradient(
+    circle,
+    rgba(109, 40, 217, 0.14) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ──────────────────────────────────────────
+   10. FOOTER
+   ────────────────────────────────────────── */
+.footer {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 120%,
+      rgba(79, 70, 229, 0.12) 0%, transparent 60%),
+    #020309 !important;
+  border-top: 1px solid rgba(255,255,255,0.05) !important;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.3),
+    rgba(6,  182, 212, 0.3),
+    transparent
+  );
+}
+
+/* ──────────────────────────────────────────
+   11. SCROLLBAR — gradient thumb
+   ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #7c3aed, #06b6d4);
+  border-radius: 3px;
+}
+
+/* ──────────────────────────────────────────
+   12. SELECTION colour
+   ────────────────────────────────────────── */
+::selection {
+  background: rgba(109, 40, 217, 0.4);
+  color: #fff;
+}
+
+/* ──────────────────────────────────────────
+   13. BRAND DOT — enhanced glow pulse
+   ────────────────────────────────────────── */
+.brand-dot {
+  background: linear-gradient(135deg, #7c3aed, #22d3ee) !important;
+  box-shadow: 0 0 10px #7c3aed, 0 0 22px rgba(6,182,212,0.4) !important;
+  animation: brandGlow 3s ease-in-out infinite !important;
+}
+@keyframes brandGlow {
+  0%,100% { box-shadow: 0 0 10px #7c3aed, 0 0 20px rgba(6,182,212,0.3); }
+  50%     { box-shadow: 0 0 18px #a78bfa, 0 0 36px rgba(6,182,212,0.6); }
+}
+
+/* ──────────────────────────────────────────
+   14. PHOTO container glow
+   ────────────────────────────────────────── */
+.photo-container {
+  box-shadow:
+    0 0 0 5px rgba(109, 40, 217, 0.1),
+    0 0 55px rgba(109, 40, 217, 0.4),
+    0 0 100px rgba(6,  182, 212, 0.18) !important;
+  border-color: rgba(139, 92, 246, 0.45) !important;
+}
+
+/* ──────────────────────────────────────────
+   15. TIMELINE glow line
+   ────────────────────────────────────────── */
+.timeline::before {
+  box-shadow: 0 0 10px rgba(109, 40, 217, 0.4) !important;
+}
+.timeline-dot {
+  box-shadow:
+    0 0 0 4px rgba(109, 40, 217, 0.18),
+    0 0 20px rgba(139, 92, 246, 0.7) !important;
+}
+
+/* ──────────────────────────────────────────
+   16. BACK-TO-TOP glow
+   ────────────────────────────────────────── */
+.back-to-top {
+  box-shadow:
+    0 4px 24px rgba(109, 40, 217, 0.6),
+    0 0 0 1px rgba(139, 92, 246, 0.25) !important;
+}
+.back-to-top:hover {
+  box-shadow:
+    0 8px 36px rgba(109, 40, 217, 0.8),
+    0 0 40px rgba(6, 182, 212, 0.3) !important;
+}
+
+/* ──────────────────────────────────────────
+   17. SECTION-HEADER title-line glow
+   ────────────────────────────────────────── */
+.title-line {
+  box-shadow: 0 0 14px rgba(109, 40, 217, 0.6) !important;
+}
+
+/* ──────────────────────────────────────────
+   18. PARTICLES — site-wide, not just hero
+      Injected via JS but styled here for
+      consistent colour palette
+   ────────────────────────────────────────── */
+@keyframes particleDrift {
+  0%   { transform: translateY(0)     translateX(0)    scale(1);   opacity: 0.5; }
+  50%  { opacity: 0.9; }
+  100% { transform: translateY(-130px) translateX(40px) scale(0.4); opacity: 0;   }
+}
+@keyframes particleDriftLeft {
+  0%   { transform: translateY(0)     translateX(0)     scale(1);   opacity: 0.5; }
+  50%  { opacity: 0.9; }
+  100% { transform: translateY(-130px) translateX(-40px) scale(0.4); opacity: 0;   }
+}
+
+/* ──────────────────────────────────────────
+   19. RESPONSIVE adjustments
+   ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .orb1 { width: 400px; height: 400px; filter: blur(80px); }
+  .orb2 { width: 350px; height: 350px; filter: blur(70px); }
+  .orb3 { width: 260px; height: 260px; filter: blur(65px); }
+  .orb4 { width: 220px; height: 220px; filter: blur(60px); }
+  body::after { background-size: 30px 30px; }
+}
+@media (max-width: 480px) {
+  .orb1 { width: 300px; height: 300px; opacity: 0.4; }
+  .orb2 { width: 260px; height: 260px; opacity: 0.35; }
+  .orb3 { display: none; }
+  .orb4 { display: none; }
+  body::after { opacity: 0.5; }
+  body::before { animation-duration: 30s; }
+}
+
+/* ──────────────────────────────────────────
+   20. ACCESSIBILITY — reduced motion
+   ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .orb1, .orb2, .orb3, .orb4,
+  .brand-dot,
+  .pulse-dot {
+    animation: none !important;
+  }
+}
